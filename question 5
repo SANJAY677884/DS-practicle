@@ -1,0 +1,107 @@
+#include <stdio.h>
+
+#define STACKSIZE 2
+
+typedef struct
+{
+    int item[STACKSIZE];
+    int top;
+} stack;
+
+void push(int x, stack *s);
+int pop(stack *s);
+void traverse(stack *s);
+
+int main()
+{
+    int x;
+    stack s;
+    int choice;
+    char ch;
+
+    s.top = -1;
+
+    do
+    {
+        printf("\n\n1. PUSH");
+        printf("\n2. POP");
+        printf("\n3. TRAVERSE");
+
+        printf("\n\nEnter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1:
+                printf("\nEnter the stack element: ");
+                scanf("%d", &x);
+                push(x, &s);
+                break;
+
+            case 2:
+                x = pop(&s);
+
+                if (x != -1)
+                    printf("\nThe deleted item is %d", x);
+                break;
+
+            case 3:
+                traverse(&s);
+                break;
+
+            default:
+                printf("\nYou have entered a wrong choice.");
+        }
+
+        printf("\n\nDo you wish to continue (Y/N): ");
+        scanf(" %c", &ch);
+
+    } while (ch == 'Y' || ch == 'y');
+
+    return 0;
+}
+
+void push(int x, stack *s)
+{
+    if (s->top == STACKSIZE - 1)
+    {
+        printf("\nStack Overflow");
+    }
+    else
+    {
+        s->item[++s->top] = x;
+        printf("\n%d is pushed into the stack.", x);
+    }
+}
+
+int pop(stack *s)
+{
+    if (s->top == -1)
+    {
+        printf("\nStack Underflow");
+        return -1;
+    }
+    else
+    {
+        return s->item[s->top--];
+    }
+}
+
+void traverse(stack *s)
+{
+    int i;
+
+    if (s->top == -1)
+    {
+        printf("\nStack is empty.");
+    }
+    else
+    {
+        printf("\nStack elements are:");
+
+        for (i = s->top; i >= 0; i--)
+        {
+            printf("\n%d", s->item[i]);
+        }
+    }
+}
